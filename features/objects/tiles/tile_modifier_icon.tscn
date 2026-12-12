@@ -3,14 +3,13 @@
 [ext_resource type="StyleBox" uid="uid://b3b8tofmh4om0" path="res://resources/stylebox/TileModifier.stylebox" id="1_704u8"]
 [ext_resource type="Script" uid="uid://cvrnro0pwca2y" path="res://features/objects/tiles/tile_modifier_icon.gd" id="2_8r5y1"]
 
-
-[node name="ModifierIcon" type="Panel"]
+[node name="ModifierIcon" type="Panel" unique_id=997234988]
 custom_minimum_size = Vector2(240, 240)
 tooltip_text = "Test"
 theme_override_styles/panel = ExtResource("1_704u8")
 script = ExtResource("2_8r5y1")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=196724965]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,7 +21,7 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="Icon" type="TextureRect" parent="MarginContainer"]
+[node name="Icon" type="TextureRect" parent="MarginContainer" unique_id=1322276391]
 unique_name_in_owner = true
 modulate = Color(0, 0, 0, 1)
 self_modulate = Color(0, 0, 0, 1)

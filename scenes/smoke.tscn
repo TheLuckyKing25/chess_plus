@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://6mhxpvgl814g"]
+[gd_scene format=3 uid="uid://6mhxpvgl814g"]
 
 [sub_resource type="Gradient" id="Gradient_iqa6g"]
 colors = PackedColorArray(0.187176, 0.187176, 0.187176, 1, 0.501407, 0.501406, 0.501406, 1)
@@ -36,9 +36,9 @@ billboard_mode = 1
 material = SubResource("StandardMaterial3D_6ew02")
 size = Vector2(1.5, 1.5)
 
-[node name="SmokeyOverlay" type="Node3D"]
+[node name="SmokeyOverlay" type="Node3D" unique_id=1633817671]
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=796257385]
 amount = 20
 lifetime = 1.5
 randomness = 0.5

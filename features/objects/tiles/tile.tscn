@@ -72,7 +72,6 @@ metadata/_custom_type_script = "uid://dednv8et81qj6"
 material_override = SubResource("StandardMaterial3D_vhibn")
 material_overlay = SubResource("StandardMaterial3D_rvdvl")
 mesh = SubResource("BoxMesh_iixfe")
-skeleton = NodePath("")
 script = ExtResource("4_tol5h")
 metadata/_custom_type_script = "uid://d02ckgyhn67qc"
 

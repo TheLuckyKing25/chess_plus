@@ -3,11 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://d2dnk5daptu4d" path="res://features/objects/pieces/knight/icon_knight_light.tres" id="1_66i3a"]
 [ext_resource type="Script" uid="uid://bp3gkpv40iax2" path="res://features/ui/guidebook/guidebook/guidebook_page.gd" id="1_r0rtq"]
 
-
 [resource]
 script = ExtResource("1_r0rtq")
 category = "Pieces"
 name = "Knight"
 icon = ExtResource("1_66i3a")
-description = ""
 metadata/_custom_type_script = "uid://bp3gkpv40iax2"

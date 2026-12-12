@@ -179,8 +179,8 @@ value = 120.0
 rounded = true
 allow_greater = true
 alignment = 1
-suffix = "minutes"
 custom_arrow_step = 1.0
+suffix = "minutes"
 
 [node name="Label" type="Label" parent="MarginContainer/BoxContainer/MiddleContainer/TimeControl/MinutesPerPlayer" unique_id=11349352]
 layout_mode = 2
@@ -196,9 +196,9 @@ layout_mode = 2
 rounded = true
 allow_greater = true
 alignment = 1
+custom_arrow_step = 1.0
 prefix = "+"
 suffix = "seconds"
-custom_arrow_step = 1.0
 
 [node name="Label" type="Label" parent="MarginContainer/BoxContainer/MiddleContainer/TimeControl/IncrementPerMove" unique_id=2087172046]
 layout_mode = 2

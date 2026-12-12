@@ -3,7 +3,7 @@
 [ext_resource type="Theme" uid="uid://bkyyhibmxbrq8" path="res://resources/themes/theme_bright/base_theme.tres" id="1_xor8o"]
 [ext_resource type="Script" uid="uid://c7d4npped4gtd" path="res://features/ui/tile_modifier_selection/tile_modifier_screen.gd" id="2_hqvri"]
 
-[node name="TileModifierScreen" type="Control"]
+[node name="TileModifierScreen" type="Control" unique_id=434291089]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,8 +14,8 @@ mouse_filter = 1
 theme = ExtResource("1_xor8o")
 script = ExtResource("2_hqvri")
 
-[node name="TileModifierMenu" type="MarginContainer" parent="."]
-layout_mode = 2
+[node name="TileModifierMenu" type="MarginContainer" parent="." unique_id=738035386]
+layout_mode = 0
 offset_right = 1152.0
 offset_bottom = 564.0
 size_flags_horizontal = 3
@@ -25,39 +25,39 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="TileModifierMenu"]
+[node name="HBoxContainer" type="HBoxContainer" parent="TileModifierMenu" unique_id=1335109167]
 layout_mode = 2
 
-[node name="BackgroundTopPanel" type="PanelContainer" parent="TileModifierMenu/HBoxContainer"]
+[node name="BackgroundTopPanel" type="PanelContainer" parent="TileModifierMenu/HBoxContainer" unique_id=1086238993]
 custom_minimum_size = Vector2(527, 475)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
 theme_type_variation = &"BackgroundPanel"
 
-[node name="MarginContainer" type="MarginContainer" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel" unique_id=1510443832]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="BoxContainer2" type="BoxContainer" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer"]
+[node name="BoxContainer2" type="BoxContainer" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer" unique_id=817673492]
 layout_mode = 2
 vertical = true
 
-[node name="BoxContainer" type="BoxContainer" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2"]
+[node name="BoxContainer" type="BoxContainer" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2" unique_id=389917396]
 layout_mode = 2
 size_flags_vertical = 3
 alignment = 1
 
-[node name="AllTileModifierListPanel" type="Panel" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer"]
+[node name="AllTileModifierListPanel" type="Panel" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer" unique_id=683022184]
 z_index = 1
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer/AllTileModifierListPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer/AllTileModifierListPanel" unique_id=743102155]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -69,11 +69,11 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="BoxContainer" type="BoxContainer" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer/AllTileModifierListPanel/MarginContainer"]
+[node name="BoxContainer" type="BoxContainer" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer/AllTileModifierListPanel/MarginContainer" unique_id=673255095]
 layout_mode = 2
 vertical = true
 
-[node name="Label" type="Label" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer/AllTileModifierListPanel/MarginContainer/BoxContainer"]
+[node name="Label" type="Label" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer/AllTileModifierListPanel/MarginContainer/BoxContainer" unique_id=843096599]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -81,12 +81,12 @@ theme_override_constants/outline_size = 5
 text = "Tile Modifiers"
 horizontal_alignment = 1
 
-[node name="LineEdit" type="LineEdit" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer/AllTileModifierListPanel/MarginContainer/BoxContainer"]
+[node name="LineEdit" type="LineEdit" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer/AllTileModifierListPanel/MarginContainer/BoxContainer" unique_id=757653301]
 layout_mode = 2
 placeholder_text = "Search (WIP)"
 emoji_menu_enabled = false
 
-[node name="ModiferList" type="ItemList" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer/AllTileModifierListPanel/MarginContainer/BoxContainer"]
+[node name="ModiferList" type="ItemList" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer/AllTileModifierListPanel/MarginContainer/BoxContainer" unique_id=1151944713]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -94,13 +94,13 @@ mouse_default_cursor_shape = 2
 allow_reselect = true
 wraparound_items = false
 
-[node name="AppliedTileModifierListPanel" type="Panel" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer"]
+[node name="AppliedTileModifierListPanel" type="Panel" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer" unique_id=1602835458]
 z_index = 1
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer/AppliedTileModifierListPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer/AppliedTileModifierListPanel" unique_id=508718749]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -112,29 +112,29 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer/AppliedTileModifierListPanel/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer/AppliedTileModifierListPanel/MarginContainer" unique_id=1348667927]
 layout_mode = 2
 theme_override_constants/separation = 5
 
-[node name="Label" type="Label" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer/AppliedTileModifierListPanel/MarginContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer/AppliedTileModifierListPanel/MarginContainer/VBoxContainer" unique_id=766660097]
 layout_mode = 2
 theme_override_constants/outline_size = 5
 text = "Modifier Order"
 horizontal_alignment = 1
 
-[node name="AppliedTileModifiers" type="GridContainer" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer/AppliedTileModifierListPanel/MarginContainer/VBoxContainer"]
+[node name="AppliedTileModifiers" type="GridContainer" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BoxContainer/AppliedTileModifierListPanel/MarginContainer/VBoxContainer" unique_id=2069329067]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 5
 
-[node name="BottomPanel" type="Panel" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2"]
+[node name="BottomPanel" type="Panel" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2" unique_id=540555552]
 z_index = 1
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BottomPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BottomPanel" unique_id=1573237014]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -147,18 +147,18 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="BoxContainer" type="BoxContainer" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BottomPanel/MarginContainer"]
+[node name="BoxContainer" type="BoxContainer" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BottomPanel/MarginContainer" unique_id=1552622226]
 layout_mode = 2
 alignment = 1
 
-[node name="Add" type="Button" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BottomPanel/MarginContainer/BoxContainer"]
+[node name="Add" type="Button" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BottomPanel/MarginContainer/BoxContainer" unique_id=281512726]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 theme_type_variation = &"SettingButtons"
 text = "Add to Tile"
 
-[node name="Replace" type="Button" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BottomPanel/MarginContainer/BoxContainer"]
+[node name="Replace" type="Button" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BottomPanel/MarginContainer/BoxContainer" unique_id=1187472462]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Replace all modifiers on the selected tiles with the modifiers above"
@@ -166,7 +166,7 @@ mouse_default_cursor_shape = 2
 theme_type_variation = &"SettingButtons"
 text = "Replace Modifiers"
 
-[node name="Erase" type="Button" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BottomPanel/MarginContainer/BoxContainer"]
+[node name="Erase" type="Button" parent="TileModifierMenu/HBoxContainer/BackgroundTopPanel/MarginContainer/BoxContainer2/BottomPanel/MarginContainer/BoxContainer" unique_id=114554676]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Erase All Modifiers from the selected Tiles"
@@ -174,7 +174,7 @@ mouse_default_cursor_shape = 2
 theme_type_variation = &"SettingButtons"
 text = "Erase Modifiers"
 
-[node name="Label" type="Label" parent="TileModifierMenu/HBoxContainer"]
+[node name="Label" type="Label" parent="TileModifierMenu/HBoxContainer" unique_id=146183471]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
@@ -184,7 +184,7 @@ theme_override_font_sizes/font_size = 16
 text = "Click tiles to select or deselect them"
 horizontal_alignment = 1
 
-[node name="ScreenNavigationMenu" type="MarginContainer" parent="."]
+[node name="ScreenNavigationMenu" type="MarginContainer" parent="." unique_id=1845766536]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.875
@@ -199,34 +199,34 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="BoxContainer" type="BoxContainer" parent="ScreenNavigationMenu"]
+[node name="BoxContainer" type="BoxContainer" parent="ScreenNavigationMenu" unique_id=365187707]
 layout_mode = 2
 alignment = 1
 
-[node name="BackBackgroundPanel" type="PanelContainer" parent="ScreenNavigationMenu/BoxContainer"]
+[node name="BackBackgroundPanel" type="PanelContainer" parent="ScreenNavigationMenu/BoxContainer" unique_id=1750864680]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 2
 theme_type_variation = &"BackgroundPanel"
 
-[node name="MarginContainer" type="MarginContainer" parent="ScreenNavigationMenu/BoxContainer/BackBackgroundPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="ScreenNavigationMenu/BoxContainer/BackBackgroundPanel" unique_id=811099548]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="Panel" type="PanelContainer" parent="ScreenNavigationMenu/BoxContainer/BackBackgroundPanel/MarginContainer"]
+[node name="Panel" type="PanelContainer" parent="ScreenNavigationMenu/BoxContainer/BackBackgroundPanel/MarginContainer" unique_id=856016757]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="ScreenNavigationMenu/BoxContainer/BackBackgroundPanel/MarginContainer/Panel"]
+[node name="MarginContainer" type="MarginContainer" parent="ScreenNavigationMenu/BoxContainer/BackBackgroundPanel/MarginContainer/Panel" unique_id=1013071291]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="BackButton" type="Button" parent="ScreenNavigationMenu/BoxContainer/BackBackgroundPanel/MarginContainer/Panel/MarginContainer"]
+[node name="BackButton" type="Button" parent="ScreenNavigationMenu/BoxContainer/BackBackgroundPanel/MarginContainer/Panel/MarginContainer" unique_id=105754915]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(175, 0)
 layout_mode = 2
@@ -234,33 +234,33 @@ mouse_default_cursor_shape = 2
 theme_type_variation = &"SettingButtons"
 text = "Back"
 
-[node name="ContinueBackgroundPanel" type="PanelContainer" parent="ScreenNavigationMenu/BoxContainer"]
+[node name="ContinueBackgroundPanel" type="PanelContainer" parent="ScreenNavigationMenu/BoxContainer" unique_id=211201249]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 10
 theme_type_variation = &"BackgroundPanel"
 
-[node name="MarginContainer" type="MarginContainer" parent="ScreenNavigationMenu/BoxContainer/ContinueBackgroundPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="ScreenNavigationMenu/BoxContainer/ContinueBackgroundPanel" unique_id=2130794321]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="Panel" type="PanelContainer" parent="ScreenNavigationMenu/BoxContainer/ContinueBackgroundPanel/MarginContainer"]
+[node name="Panel" type="PanelContainer" parent="ScreenNavigationMenu/BoxContainer/ContinueBackgroundPanel/MarginContainer" unique_id=52794890]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="ScreenNavigationMenu/BoxContainer/ContinueBackgroundPanel/MarginContainer/Panel"]
+[node name="MarginContainer" type="MarginContainer" parent="ScreenNavigationMenu/BoxContainer/ContinueBackgroundPanel/MarginContainer/Panel" unique_id=1711617648]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="ScreenNavigationMenu/BoxContainer/ContinueBackgroundPanel/MarginContainer/Panel/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="ScreenNavigationMenu/BoxContainer/ContinueBackgroundPanel/MarginContainer/Panel/MarginContainer" unique_id=690183232]
 layout_mode = 2
 
-[node name="HostButton" type="Button" parent="ScreenNavigationMenu/BoxContainer/ContinueBackgroundPanel/MarginContainer/Panel/MarginContainer/HBoxContainer"]
+[node name="HostButton" type="Button" parent="ScreenNavigationMenu/BoxContainer/ContinueBackgroundPanel/MarginContainer/Panel/MarginContainer/HBoxContainer" unique_id=219366717]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(175, 0)
 layout_mode = 2
@@ -268,7 +268,7 @@ mouse_default_cursor_shape = 2
 theme_type_variation = &"SettingButtons"
 text = "Host Match"
 
-[node name="ContinueButton" type="Button" parent="ScreenNavigationMenu/BoxContainer/ContinueBackgroundPanel/MarginContainer/Panel/MarginContainer/HBoxContainer"]
+[node name="ContinueButton" type="Button" parent="ScreenNavigationMenu/BoxContainer/ContinueBackgroundPanel/MarginContainer/Panel/MarginContainer/HBoxContainer" unique_id=1844545059]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(175, 0)
 layout_mode = 2
