@@ -16,3 +16,8 @@ var movement: Movement
 
 func reset_movement():
 	movement = base_movement.duplicate_deep()
+
+
+func set_facing_direction(facing_direction:Constants.Direction) -> void:
+	base_movement.set_facing_direction(facing_direction)
+	reset_movement()

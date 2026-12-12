@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BoardPresetGenerator" format=3 uid="uid://blb3j7d0gb7b2"]
+
+[ext_resource type="Script" uid="uid://bi41fnfg7she8" path="res://dev_tools/board_preset_creator.gd" id="1_8t65b"]
+
+[resource]
+script = ExtResource("1_8t65b")
+preset_name = "Preset_1"
+metadata/_custom_type_script = "uid://bi41fnfg7she8"

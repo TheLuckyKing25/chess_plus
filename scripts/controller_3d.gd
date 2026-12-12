@@ -20,5 +20,6 @@ func on_game_state_changed(game_state: int) -> void:
 
 
 func _ready() -> void:
-	Match.game_state_changed.connect(Callable(self,"on_game_state_changed"))
-	Match.current_game_state = Match.GameState.GAMEPLAY
+	#Match.game_state_changed.connect(Callable(self,"on_game_state_changed"))
+	#Match.current_game_state = Match.GameState.GAMEPLAY
+	pass

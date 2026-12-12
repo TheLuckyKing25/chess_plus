@@ -12,6 +12,8 @@ func _ready() -> void:
 
 
 func connect_scene_signals(scene:UIBaseClass):
+	if not is_instance_valid(scene):
+		return
 	scene.pop_scene.connect(_pop_scene)
 	scene.push_scene.connect(_push_scene)
 	scene.reset_to_first_scene.connect(_clear_scene_stack)
@@ -24,26 +26,28 @@ func disconnect_scene_signals(scene:UIBaseClass):
 
 
 func _push_scene(scene: PackedScene):
-	var loaded_scene: UIBaseClass = scene.instantiate()
 	var prev_scene: UIBaseClass = get_children().back()
-
 	disconnect_scene_signals(prev_scene)
-	connect_scene_signals(loaded_scene)
-
-	add_child(loaded_scene)
 	prev_scene.hide()
+
+	var new_scene: UIBaseClass = scene.instantiate()
+	var loaded_scene: UIBaseClass = find_child(new_scene.name,false) if find_child(new_scene.name,false) else new_scene
+	connect_scene_signals(loaded_scene)
+	add_child(loaded_scene)
 
 
 func _pop_scene():
-	if get_child_count() == 1:
-		get_tree().exit()
 	var last_scene: UIBaseClass = get_children().back()
 	disconnect_scene_signals(last_scene)
 	remove_child(last_scene)
 	last_scene.queue_free()
 
 	var prev_scene: UIBaseClass = get_children().back()
+	if not is_instance_valid(prev_scene):
+		get_tree().quit()
+		return
 	connect_scene_signals(prev_scene)
+	prev_scene.show()
 
 
 func _clear_scene_stack():

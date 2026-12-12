@@ -22,11 +22,11 @@ var column_num: int = 8
 		#queue_free()
 		#return
 
-#func _ready() -> void:
-	#back_button.pressed.connect(back_button._instantiate_scene.bind(%HudRoot))
-	#continue_button.pressed.connect(continue_button._instantiate_scene.bind(%HudRoot))
-	#host_button.pressed.connect(host_button._instantiate_scene.bind(%HudRoot))
-	#start_button.pressed.connect(start_button._instantiate_scene.bind(%HudRoot))
+func _ready() -> void:
+	start_button.pressed.connect(push_scene.emit.bind(start_button.transition_to_scene))
+	host_button.pressed.connect(push_scene.emit.bind(host_button.transition_to_scene))
+	continue_button.pressed.connect(push_scene.emit.bind(continue_button.transition_to_scene))
+	back_button.pressed.connect(pop_scene.emit.bind())
 
 
 func connect_to_scene_buttons(
@@ -53,8 +53,8 @@ func disconnect_from_scene_buttons(
 	%HostButton.pressed.disconnect(host_pressed)
 
 
-func _on_host_game_button_pressed() -> void:
-	host_button_pressed.emit()
+#func _on_host_game_button_pressed() -> void:
+	#host_button_pressed.emit()
 
 
 func _on_opponent_connected() -> void:
@@ -64,13 +64,13 @@ func _on_opponent_connected() -> void:
 	start_button_pressed.emit()
 
 
-func _on_back_button_pressed() -> void:
-	back_button_pressed.emit()
-
-
-func _on_continue_button_pressed() -> void:
-	board_verified.emit(row_num,column_num,FEN.new(%BoardStateFEN.text))
-	continue_button_pressed.emit()
+#func _on_back_button_pressed() -> void:
+	#back_button_pressed.emit()
+#
+#
+#func _on_continue_button_pressed() -> void:
+	#board_verified.emit(row_num,column_num,FEN.new(%BoardStateFEN.text))
+	#continue_button_pressed.emit()
 
 
 func _on_row_number_spin_box_value_changed(value: float) -> void:
@@ -106,11 +106,11 @@ func _on_board_state_fen_text_changed() -> void:
 	board_verified.emit(row_num, column_num, FEN.new(%BoardStateFEN.text))
 
 
-func _on_start_button_pressed():
-	board_verified.emit(row_num,column_num,FEN.new(%BoardStateFEN.text))
-	if %TimeControl/CheckBox.button_pressed:
-		time_control_selected.emit(%TimeControl/MinutesPerPlayer/SpinBox.value * 60, %TimeControl/IncrementPerMove/SpinBox.value)
-	start_button_pressed.emit()
+#func _on_start_button_pressed():
+	#board_verified.emit(row_num,column_num,FEN.new(%BoardStateFEN.text))
+	#if %TimeControl/CheckBox.button_pressed:
+		#time_control_selected.emit(%TimeControl/MinutesPerPlayer/SpinBox.value * 60, %TimeControl/IncrementPerMove/SpinBox.value)
+	#start_button_pressed.emit()
 
 
 func _on_check_box_toggled(toggled_on: bool) -> void:

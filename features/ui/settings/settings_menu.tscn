@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://bkyyhibmxbrq8" path="res://resources/themes/theme_bright/base_theme.tres" id="1_0sh77"]
 [ext_resource type="Script" uid="uid://pjpfeiofeqj8" path="res://features/ui/settings/settings_menu.gd" id="2_cags2"]
 [ext_resource type="PackedScene" uid="uid://hxi7n0sd7hac" path="res://features/ui/settings/volume_slider.tscn" id="3_dli7i"]
+[ext_resource type="Script" uid="uid://b100sef241abt" path="res://features/ui/scene_transition_button.gd" id="4_p16w8"]
 
 [sub_resource type="Gradient" id="Gradient_14wlv"]
 offsets = PackedFloat32Array(0, 0.00680274, 1)
@@ -17,7 +18,7 @@ fill_to = Vector2(1, 0.269231)
 texture = SubResource("GradientTexture2D_viyhn")
 region_rect = Rect2(0, 18, 64, 32)
 
-[node name="Settings" type="Control" unique_id=560417785 node_paths=PackedStringArray("fullscreen_checkbox", "master_slider", "music_slider", "ui_slider", "game_slider")]
+[node name="Settings" type="Control" unique_id=560417785 node_paths=PackedStringArray("apply_button", "back_button", "default_button", "fullscreen_checkbox", "master_slider", "music_slider", "ui_slider", "game_slider")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -26,11 +27,14 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_0sh77")
 script = ExtResource("2_cags2")
-fullscreen_checkbox = NodePath("SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display/DisplayPanel/MarginContainer/VBoxContainer/FullscreenSetting/Fullscreen")
-master_slider = NodePath("SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel/MarginContainer/VBoxContainer/MasterVolumeSetting/Master")
-music_slider = NodePath("SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel/MarginContainer/VBoxContainer/MusicVolumeSetting/Music")
-ui_slider = NodePath("SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel/MarginContainer/VBoxContainer/UIVolumeSetting/UI")
-game_slider = NodePath("SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel/MarginContainer/VBoxContainer/GameVolumeSetting/Game")
+apply_button = NodePath("SettingMenu/MarginContainer/VBoxContainer/HBoxContainer/Apply")
+back_button = NodePath("SettingMenu/MarginContainer/VBoxContainer/HBoxContainer/Back")
+default_button = NodePath("SettingMenu/MarginContainer/VBoxContainer/HBoxContainer/Default")
+fullscreen_checkbox = NodePath("SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display/MarginContainer/VBoxContainer/FullscreenSetting/Fullscreen")
+master_slider = NodePath("SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/MasterVolumeSetting/Master")
+music_slider = NodePath("SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/MusicVolumeSetting/Music")
+ui_slider = NodePath("SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/UIVolumeSetting/UI")
+game_slider = NodePath("SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/GameVolumeSetting/Game")
 metadata/_edit_horizontal_guides_ = [79.0]
 
 [node name="Background" type="Panel" parent="." unique_id=251517202]
@@ -92,23 +96,15 @@ size_flags_vertical = 3
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_0sh77")
 tab_alignment = 1
-current_tab = 2
+current_tab = 1
 clip_tabs = false
 
-[node name="Graphics" type="Control" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer" unique_id=187535858]
+[node name="Graphics" type="PanelContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer" unique_id=1619836059]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="GraphicsPanel" type="PanelContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Graphics" unique_id=1619836059]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Graphics/GraphicsPanel" unique_id=733043869]
+[node name="Label" type="Label" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Graphics" unique_id=733043869]
 layout_mode = 2
 size_flags_vertical = 1
 theme_override_font_sizes/font_size = 40
@@ -116,43 +112,111 @@ text = "COMING SOON"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Display" type="Control" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer" unique_id=97211639]
-visible = false
+[node name="Audio" type="PanelContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer" unique_id=1498347314]
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="DisplayPanel" type="PanelContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display" unique_id=821761865]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display/DisplayPanel" unique_id=1289935407]
+[node name="MarginContainer" type="MarginContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio" unique_id=1985257269]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display/DisplayPanel/MarginContainer" unique_id=1333483392]
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/MarginContainer" unique_id=1699297907]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="ResolutionSetting" type="HBoxContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display/DisplayPanel/MarginContainer/VBoxContainer" unique_id=1132381941]
+[node name="MasterVolumeSetting" type="HBoxContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer" unique_id=1127287952]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/MasterVolumeSetting" unique_id=1186749465]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Master Volume:"
+horizontal_alignment = 2
+
+[node name="Master" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/MasterVolumeSetting" unique_id=512055979 instance=ExtResource("3_dli7i")]
+layout_mode = 2
+
+[node name="MusicVolumeSetting" type="HBoxContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer" unique_id=1560922565]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="Label" type="Label" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/MusicVolumeSetting" unique_id=924880775]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Music Volume:"
+horizontal_alignment = 2
+
+[node name="Music" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/MusicVolumeSetting" unique_id=194254723 instance=ExtResource("3_dli7i")]
+layout_mode = 2
+audio_bus = 1
+
+[node name="UIVolumeSetting" type="HBoxContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer" unique_id=1314513476]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/UIVolumeSetting" unique_id=279813696]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "UI Volume:"
+horizontal_alignment = 2
+
+[node name="UI" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/UIVolumeSetting" unique_id=292064595 instance=ExtResource("3_dli7i")]
+layout_mode = 2
+audio_bus = 2
+
+[node name="GameVolumeSetting" type="HBoxContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer" unique_id=1990061520]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/GameVolumeSetting" unique_id=180416933]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Game Sounds:"
+horizontal_alignment = 2
+
+[node name="Game" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer/GameVolumeSetting" unique_id=1779657127 instance=ExtResource("3_dli7i")]
+layout_mode = 2
+audio_bus = 3
+
+[node name="Display" type="PanelContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer" unique_id=821761865]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display" unique_id=1289935407]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display/MarginContainer" unique_id=1333483392]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ResolutionSetting" type="HBoxContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display/MarginContainer/VBoxContainer" unique_id=1132381941]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_constants/separation = 5
 
-[node name="Label" type="Label" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display/DisplayPanel/MarginContainer/VBoxContainer/ResolutionSetting" unique_id=1599781098]
+[node name="Label" type="Label" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display/MarginContainer/VBoxContainer/ResolutionSetting" unique_id=1599781098]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Resolution:"
 horizontal_alignment = 1
 
-[node name="Resolution" type="OptionButton" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display/DisplayPanel/MarginContainer/VBoxContainer/ResolutionSetting" unique_id=837867652]
+[node name="Resolution" type="OptionButton" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display/MarginContainer/VBoxContainer/ResolutionSetting" unique_id=837867652]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -166,126 +230,29 @@ popup/item_0/id = 0
 popup/item_1/text = "1440 x 900"
 popup/item_1/id = 1
 
-[node name="FullscreenSetting" type="HBoxContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display/DisplayPanel/MarginContainer/VBoxContainer" unique_id=521143546]
+[node name="FullscreenSetting" type="HBoxContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display/MarginContainer/VBoxContainer" unique_id=521143546]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 6
 theme = ExtResource("1_0sh77")
 
-[node name="Label" type="Label" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display/DisplayPanel/MarginContainer/VBoxContainer/FullscreenSetting" unique_id=388356270]
+[node name="Label" type="Label" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display/MarginContainer/VBoxContainer/FullscreenSetting" unique_id=388356270]
 layout_mode = 2
 size_flags_horizontal = 0
 text = "Fullscreen:"
 
-[node name="Fullscreen" type="CheckBox" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display/DisplayPanel/MarginContainer/VBoxContainer/FullscreenSetting" unique_id=1071736750]
-unique_name_in_owner = true
+[node name="Fullscreen" type="CheckBox" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display/MarginContainer/VBoxContainer/FullscreenSetting" unique_id=1071736750]
 layout_mode = 2
 size_flags_horizontal = 2
 size_flags_vertical = 4
 mouse_default_cursor_shape = 2
 
-[node name="Audio" type="Control" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer" unique_id=773240675]
-layout_mode = 2
-metadata/_tab_index = 2
-
-[node name="AudioPanel" type="PanelContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio" unique_id=1262005262]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel" unique_id=1121846402]
-layout_mode = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
-
-[node name="VBoxContainer" type="VBoxContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel/MarginContainer" unique_id=1774935722]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="MasterVolumeSetting" type="HBoxContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel/MarginContainer/VBoxContainer" unique_id=129443876]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 10
-
-[node name="Label" type="Label" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel/MarginContainer/VBoxContainer/MasterVolumeSetting" unique_id=575912333]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Master Volume:"
-horizontal_alignment = 2
-
-[node name="Master" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel/MarginContainer/VBoxContainer/MasterVolumeSetting" unique_id=512055979 instance=ExtResource("3_dli7i")]
-layout_mode = 2
-config_setting_name = &"master_volume"
-
-[node name="MusicVolumeSetting" type="HBoxContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel/MarginContainer/VBoxContainer" unique_id=51830839]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 10
-alignment = 2
-
-[node name="Label" type="Label" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel/MarginContainer/VBoxContainer/MusicVolumeSetting" unique_id=2049419531]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Music Volume:"
-horizontal_alignment = 2
-
-[node name="Music" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel/MarginContainer/VBoxContainer/MusicVolumeSetting" unique_id=1262958688 instance=ExtResource("3_dli7i")]
-layout_mode = 2
-audio_bus = 1
-config_setting_name = &"music_volume"
-
-[node name="UIVolumeSetting" type="HBoxContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel/MarginContainer/VBoxContainer" unique_id=1763966225]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 10
-
-[node name="Label" type="Label" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel/MarginContainer/VBoxContainer/UIVolumeSetting" unique_id=796559979]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "UI Volume:"
-horizontal_alignment = 2
-
-[node name="UI" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel/MarginContainer/VBoxContainer/UIVolumeSetting" unique_id=2078115605 instance=ExtResource("3_dli7i")]
-layout_mode = 2
-audio_bus = 2
-config_setting_name = &"ui_volume"
-
-[node name="GameVolumeSetting" type="HBoxContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel/MarginContainer/VBoxContainer" unique_id=178602354]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 10
-
-[node name="Label" type="Label" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel/MarginContainer/VBoxContainer/GameVolumeSetting" unique_id=1051100843]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Game Sounds:"
-horizontal_alignment = 2
-
-[node name="Game" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel/MarginContainer/VBoxContainer/GameVolumeSetting" unique_id=144985950 instance=ExtResource("3_dli7i")]
-layout_mode = 2
-audio_bus = 3
-config_setting_name = &"game_volume"
-
-[node name="Controls" type="Control" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer" unique_id=419788788]
+[node name="Controls" type="PanelContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer" unique_id=359579490]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 3
 
-[node name="ControlsPanel" type="PanelContainer" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Controls" unique_id=359579490]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Controls/ControlsPanel" unique_id=589298059]
+[node name="Label" type="Label" parent="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Controls" unique_id=589298059]
 layout_mode = 2
 size_flags_vertical = 1
 theme_override_font_sizes/font_size = 40
@@ -298,7 +265,6 @@ layout_mode = 2
 size_flags_vertical = 8
 
 [node name="Apply" type="Button" parent="SettingMenu/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1172038255]
-unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"SettingButtons"
@@ -306,29 +272,22 @@ disabled = true
 text = "Apply
 "
 
-[node name="Back" type="Button" parent="SettingMenu/MarginContainer/VBoxContainer/HBoxContainer" unique_id=496128400]
-unique_name_in_owner = true
+[node name="Back" type="Button" parent="SettingMenu/MarginContainer/VBoxContainer/HBoxContainer" unique_id=643867789]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 theme_type_variation = &"SettingButtons"
 text = "Back
 "
+script = ExtResource("4_p16w8")
+metadata/_custom_type_script = "uid://b100sef241abt"
 
 [node name="Default" type="Button" parent="SettingMenu/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1526217467]
-unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 theme_type_variation = &"SettingButtons"
 text = "Default"
 
-[connection signal="item_selected" from="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display/DisplayPanel/MarginContainer/VBoxContainer/ResolutionSetting/Resolution" to="." method="_on_option_button_item_selected"]
-[connection signal="toggled" from="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display/DisplayPanel/MarginContainer/VBoxContainer/FullscreenSetting/Fullscreen" to="." method="_on_check_box_toggled"]
-[connection signal="drag_ended" from="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel/MarginContainer/VBoxContainer/MasterVolumeSetting/Master" to="." method="_on_setting_changed"]
-[connection signal="drag_ended" from="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel/MarginContainer/VBoxContainer/MusicVolumeSetting/Music" to="." method="_on_setting_changed"]
-[connection signal="drag_ended" from="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel/MarginContainer/VBoxContainer/UIVolumeSetting/UI" to="." method="_on_setting_changed"]
-[connection signal="drag_ended" from="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Audio/AudioPanel/MarginContainer/VBoxContainer/GameVolumeSetting/Game" to="." method="_on_setting_changed"]
-[connection signal="pressed" from="SettingMenu/MarginContainer/VBoxContainer/HBoxContainer/Apply" to="." method="_on_apply_pressed"]
-[connection signal="pressed" from="SettingMenu/MarginContainer/VBoxContainer/HBoxContainer/Back" to="." method="_on_cancel_pressed"]
-[connection signal="pressed" from="SettingMenu/MarginContainer/VBoxContainer/HBoxContainer/Default" to="." method="_on_default_pressed"]
+[connection signal="item_selected" from="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display/MarginContainer/VBoxContainer/ResolutionSetting/Resolution" to="." method="_on_option_button_item_selected"]
+[connection signal="toggled" from="SettingMenu/MarginContainer/VBoxContainer/TabContainer/Display/MarginContainer/VBoxContainer/FullscreenSetting/Fullscreen" to="." method="_on_check_box_toggled"]

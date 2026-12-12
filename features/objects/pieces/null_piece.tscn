@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dnismskxjehm6"]
 
 [ext_resource type="Script" uid="uid://5e06aauin2d1" path="res://features/objects/pieces/piece_object.gd" id="1_m4a4h"]
+[ext_resource type="Script" uid="uid://bo0umy0mar555" path="res://features/objects/saver_node.gd" id="2_elorb"]
 [ext_resource type="Script" uid="uid://bng4r1rdkwdv6" path="res://features/objects/pieces/piece_state_component.gd" id="2_naa3n"]
 [ext_resource type="Script" uid="uid://pgniqybunxts" path="res://features/components/collision_component.gd" id="3_v3iu5"]
 [ext_resource type="Material" uid="uid://d1vk2u7swdqib" path="res://features/objects/pieces/piece_material.tres" id="4_6x46n"]
@@ -33,7 +34,10 @@ mesh_component = NodePath("MeshComponent")
 state = NodePath("PieceStateComponent")
 metadata/_custom_type_script = "uid://5e06aauin2d1"
 
-[node name="SaverNode" type="Node" parent="." unique_id=1341998366]
+[node name="SaverNode" type="Node" parent="." unique_id=1526393731]
+script = ExtResource("2_elorb")
+properties_to_save = Array[String](["movement_component", "player_ownership", "rules_component"])
+metadata/_custom_type_script = "uid://bo0umy0mar555"
 
 [node name="PieceStateComponent" type="Node" parent="." unique_id=602427757 node_paths=PackedStringArray("mesh_component")]
 script = ExtResource("2_naa3n")

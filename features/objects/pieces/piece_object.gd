@@ -5,7 +5,9 @@ extends InteractableGameObject
 signal player_changed(new_player:Player)
 signal piece_type_changed(old_piece: PieceObject, new_piece: PieceObject)
 
+
 static var unique_piece_id: int = 0
+
 
 @export var player_ownership: PlayerOwnershipComponent
 @export var movement_component: MovementComponent
@@ -28,8 +30,6 @@ var threatenable_groups: Array[StringName] = [Constants.Groups.IS_OCCUPIED]
 
 
 var rank_index: int
-
-
 var file_index: int
 
 
@@ -55,11 +55,15 @@ func _on_player_changed(new_player:Player):
 	if not is_instance_valid(new_player):
 		return
 	mesh_component.set_main_color(new_player.color)
-	rotation.y = new_player.piece_rotation_parity
-	movement_component.base_movement.set_facing_direction(new_player.facing_direction)
-	movement_component.reset_movement()
+	rotate_piece(new_player.piece_rotation_parity)
+	movement_component.set_facing_direction(new_player.facing_direction)
 	name = "{0}_{1}_{2}".format([unique_piece_id,new_player.name.left(1),name.get_slice("_",0)])
 	unique_piece_id += 1
+
+
+
+func rotate_piece(degrees: float) -> void:
+	rotation.y = degrees
 
 
 func select_object():

@@ -1,4 +1,4 @@
-extends Control
+extends UIBaseClass
 
 signal new_placement_selected(placement:FEN)
 signal promotion_PieceConfig_selected(piece_name: String)
@@ -43,8 +43,8 @@ func _ready() -> void:
 			new_item.set_metadata(0, placement_tree[section])
 			new_item.set_selectable(0,true)
 
-	for PieceConfig in Match.promotion_menu_list:
-		%PromotionList.add_item(PieceConfig)
+	#for PieceConfig in Match.promotion_menu_list:
+		#%PromotionList.add_item(PieceConfig)
 
 func add_placements_to_section(item: TreeItem, section:String):
 	for placement in placement_tree[section].keys():

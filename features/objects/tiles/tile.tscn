@@ -59,8 +59,6 @@ mesh_component = NodePath("MeshComponent")
 state = NodePath("TileStateComponent")
 metadata/_custom_type_script = "uid://c56mrbf2es4ra"
 
-[node name="SaverNode" type="Node" parent="." unique_id=100773484]
-
 [node name="OccupantComponent" type="Node" parent="." unique_id=351237597]
 script = ExtResource("2_uv6q6")
 metadata/_custom_type_script = "uid://doe61vbegg7n"

@@ -10,23 +10,24 @@ func enter():
 	Debug.Printer.print_state_enter(name)
 	board.turn_changed.connect(Callable(self,"on_turn_changed"))
 
-	if Match.is_timed:
-		player.timer.start_timer()
+	#if Match.is_timed:
+		#player.timer.start_timer()
 
 
 func exit():
 	board.turn_changed.disconnect(Callable(self,"on_turn_changed"))
 
-	if Match.is_timed:
-		player.timer.stop_timer()
-		player.timer.increase_by_increment()
+	#if Match.is_timed:
+		#player.timer.stop_timer()
+		#player.timer.increase_by_increment()
 
 	Debug.Printer.print_state_exit(name)
 
 
 func update(_delta: float):
-	if Match.is_timed:
-		player.timer._update_timer_ui()
+	#if Match.is_timed:
+		#player.timer._update_timer_ui()
+	pass
 
 
 func on_turn_changed():

@@ -32,7 +32,7 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 shadow_color = Color(0, 0, 0, 0)
 
-[node name="GameOverlay" type="Control"]
+[node name="GameOverlay" type="Control" unique_id=1279870891]
 z_index = 3
 layout_mode = 3
 anchors_preset = 15
@@ -46,7 +46,7 @@ script = ExtResource("1_xagep")
 metadata/_edit_horizontal_guides_ = [598.0, 638.0, 413.0]
 metadata/_edit_vertical_guides_ = [10.0, 50.0, 235.0]
 
-[node name="Rightside" type="MarginContainer" parent="."]
+[node name="Rightside" type="MarginContainer" parent="." unique_id=2145234546]
 layout_mode = 1
 anchors_preset = 11
 anchor_left = 1.0
@@ -61,11 +61,11 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Rightside"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Rightside" unique_id=672824594]
 layout_mode = 2
 alignment = 2
 
-[node name="RightsideButton" type="Button" parent="Rightside/HBoxContainer"]
+[node name="RightsideButton" type="Button" parent="Rightside/HBoxContainer" unique_id=628209960]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 120)
 layout_mode = 2
@@ -76,13 +76,13 @@ theme_type_variation = &"RightButton"
 toggle_mode = true
 text = "<"
 
-[node name="RightsideMenu" type="VBoxContainer" parent="Rightside/HBoxContainer"]
+[node name="RightsideMenu" type="VBoxContainer" parent="Rightside/HBoxContainer" unique_id=940365857]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="TabBar" type="TabBar" parent="Rightside/HBoxContainer/RightsideMenu"]
+[node name="TabBar" type="TabBar" parent="Rightside/HBoxContainer/RightsideMenu" unique_id=2142211043]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 current_tab = 0
@@ -92,13 +92,13 @@ scroll_to_selected = false
 tab_count = 1
 tab_0/title = "Move History"
 
-[node name="Panel" type="Panel" parent="Rightside/HBoxContainer/RightsideMenu"]
+[node name="Panel" type="Panel" parent="Rightside/HBoxContainer/RightsideMenu" unique_id=971560824]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="Rightside/HBoxContainer/RightsideMenu/Panel"]
+[node name="MarginContainer" type="MarginContainer" parent="Rightside/HBoxContainer/RightsideMenu/Panel" unique_id=173907729]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -110,14 +110,14 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="ItemList" type="ItemList" parent="Rightside/HBoxContainer/RightsideMenu/Panel/MarginContainer"]
+[node name="ItemList" type="ItemList" parent="Rightside/HBoxContainer/RightsideMenu/Panel/MarginContainer" unique_id=785362870]
 layout_mode = 2
 allow_search = false
 max_columns = 2
 same_column_width = true
 fixed_column_width = 110
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1690012390]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -128,7 +128,7 @@ offset_bottom = 60.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_oxcsm")
 
-[node name="MenuButtons" type="MarginContainer" parent="PanelContainer"]
+[node name="MenuButtons" type="MarginContainer" parent="PanelContainer" unique_id=470579036]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -138,18 +138,18 @@ theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 metadata/_edit_use_anchors_ = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MenuButtons"]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MenuButtons" unique_id=72955767]
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="WhiteTimer" type="PanelContainer" parent="PanelContainer/MenuButtons/HBoxContainer"]
+[node name="WhiteTimer" type="PanelContainer" parent="PanelContainer/MenuButtons/HBoxContainer" unique_id=171074805]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_51kpi")
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MenuButtons/HBoxContainer/WhiteTimer"]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MenuButtons/HBoxContainer/WhiteTimer" unique_id=173187459]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 theme_override_constants/margin_left = 5
@@ -157,7 +157,7 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="Label" type="Label" parent="PanelContainer/MenuButtons/HBoxContainer/WhiteTimer/MarginContainer"]
+[node name="Label" type="Label" parent="PanelContainer/MenuButtons/HBoxContainer/WhiteTimer/MarginContainer" unique_id=914367275]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -166,7 +166,7 @@ theme_override_font_sizes/font_size = 20
 text = "00:00:00.000"
 horizontal_alignment = 1
 
-[node name="PauseButton" type="Button" parent="PanelContainer/MenuButtons/HBoxContainer"]
+[node name="PauseButton" type="Button" parent="PanelContainer/MenuButtons/HBoxContainer" unique_id=88750201]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
@@ -176,7 +176,7 @@ mouse_default_cursor_shape = 2
 theme_type_variation = &"PauseButton"
 clip_text = true
 
-[node name="BoxContainer" type="BoxContainer" parent="PanelContainer/MenuButtons/HBoxContainer/PauseButton"]
+[node name="BoxContainer" type="BoxContainer" parent="PanelContainer/MenuButtons/HBoxContainer/PauseButton" unique_id=791426121]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -186,35 +186,35 @@ grow_vertical = 2
 theme_override_constants/separation = 6
 alignment = 1
 
-[node name="ColorRect" type="ColorRect" parent="PanelContainer/MenuButtons/HBoxContainer/PauseButton/BoxContainer"]
+[node name="ColorRect" type="ColorRect" parent="PanelContainer/MenuButtons/HBoxContainer/PauseButton/BoxContainer" unique_id=1658135008]
 custom_minimum_size = Vector2(8, 28)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 1
 mouse_default_cursor_shape = 2
 
-[node name="ColorRect2" type="ColorRect" parent="PanelContainer/MenuButtons/HBoxContainer/PauseButton/BoxContainer"]
+[node name="ColorRect2" type="ColorRect" parent="PanelContainer/MenuButtons/HBoxContainer/PauseButton/BoxContainer" unique_id=1322469594]
 custom_minimum_size = Vector2(8, 28)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 1
 mouse_default_cursor_shape = 2
 
-[node name="BlackTimer" type="PanelContainer" parent="PanelContainer/MenuButtons/HBoxContainer"]
+[node name="BlackTimer" type="PanelContainer" parent="PanelContainer/MenuButtons/HBoxContainer" unique_id=1236990874]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_xagep")
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MenuButtons/HBoxContainer/BlackTimer"]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MenuButtons/HBoxContainer/BlackTimer" unique_id=2017488548]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="Label" type="Label" parent="PanelContainer/MenuButtons/HBoxContainer/BlackTimer/MarginContainer"]
+[node name="Label" type="Label" parent="PanelContainer/MenuButtons/HBoxContainer/BlackTimer/MarginContainer" unique_id=381894704]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 10
@@ -222,7 +222,7 @@ theme_override_font_sizes/font_size = 20
 text = "00:00:00.000"
 horizontal_alignment = 1
 
-[node name="Leftside" type="MarginContainer" parent="."]
+[node name="Leftside" type="MarginContainer" parent="." unique_id=920171945]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -233,16 +233,16 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Leftside"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Leftside" unique_id=992056089]
 layout_mode = 2
 
-[node name="LeftsideMenu" type="VBoxContainer" parent="Leftside/HBoxContainer"]
+[node name="LeftsideMenu" type="VBoxContainer" parent="Leftside/HBoxContainer" unique_id=11091817]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="TabBar" type="TabBar" parent="Leftside/HBoxContainer/LeftsideMenu"]
+[node name="TabBar" type="TabBar" parent="Leftside/HBoxContainer/LeftsideMenu" unique_id=969105371]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 current_tab = 0
@@ -253,14 +253,14 @@ scroll_to_selected = false
 tab_count = 1
 tab_0/title = "Debug"
 
-[node name="Panel" type="Panel" parent="Leftside/HBoxContainer/LeftsideMenu"]
+[node name="Panel" type="Panel" parent="Leftside/HBoxContainer/LeftsideMenu" unique_id=1516254186]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
 mouse_filter = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="Leftside/HBoxContainer/LeftsideMenu/Panel"]
+[node name="MarginContainer" type="MarginContainer" parent="Leftside/HBoxContainer/LeftsideMenu/Panel" unique_id=913340305]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -272,7 +272,7 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="PiecePlacementList" type="Tree" parent="Leftside/HBoxContainer/LeftsideMenu/Panel/MarginContainer"]
+[node name="PiecePlacementList" type="Tree" parent="Leftside/HBoxContainer/LeftsideMenu/Panel/MarginContainer" unique_id=170538444]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -281,11 +281,11 @@ allow_reselect = true
 hide_root = true
 auto_tooltip = false
 
-[node name="Container" type="Control" parent="Leftside/HBoxContainer"]
+[node name="Container" type="Control" parent="Leftside/HBoxContainer" unique_id=1173166836]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Control" type="Control" parent="Leftside/HBoxContainer/Container"]
+[node name="Control" type="Control" parent="Leftside/HBoxContainer/Container" unique_id=804766427]
 layout_mode = 1
 anchor_top = 0.642
 anchor_right = 5.625
@@ -294,7 +294,7 @@ offset_top = -0.176025
 offset_right = -1.52588e-05
 grow_vertical = 0
 
-[node name="CameraMovementButton" type="Button" parent="Leftside/HBoxContainer/Container/Control"]
+[node name="CameraMovementButton" type="Button" parent="Leftside/HBoxContainer/Container/Control" unique_id=196273439]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 1
 anchors_preset = -1
@@ -312,7 +312,7 @@ icon = ExtResource("3_xagep")
 text_overrun_behavior = 1
 expand_icon = true
 
-[node name="HorizontalCameraSlider" type="HSlider" parent="Leftside/HBoxContainer/Container/Control"]
+[node name="HorizontalCameraSlider" type="HSlider" parent="Leftside/HBoxContainer/Container/Control" unique_id=2027573057]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(0, 20)
@@ -331,7 +331,7 @@ max_value = 5.0
 step = 0.1
 tick_count = 3
 
-[node name="ForwardCameraSlider" type="VSlider" parent="Leftside/HBoxContainer/Container/Control"]
+[node name="ForwardCameraSlider" type="VSlider" parent="Leftside/HBoxContainer/Container/Control" unique_id=345926482]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(20, 0)
@@ -348,7 +348,7 @@ min_value = -5.0
 max_value = 5.0
 step = 0.1
 
-[node name="LeftsideButton" type="Button" parent="Leftside/HBoxContainer/Container"]
+[node name="LeftsideButton" type="Button" parent="Leftside/HBoxContainer/Container" unique_id=1486638005]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 120)
 layout_mode = 1
@@ -366,39 +366,39 @@ theme_type_variation = &"LeftButton"
 toggle_mode = true
 text = ">"
 
-[node name="PromotionMenu" type="Control" parent="."]
+[node name="PromotionMenu" type="Control" parent="." unique_id=339075817]
 process_mode = 3
 visible = false
 anchors_preset = 0
 
-[node name="Panel" type="PanelContainer" parent="PromotionMenu"]
+[node name="Panel" type="PanelContainer" parent="PromotionMenu" unique_id=219647457]
 layout_mode = 1
 offset_right = 116.0
 offset_bottom = 179.0
 
-[node name="MarginContainer" type="MarginContainer" parent="PromotionMenu/Panel"]
+[node name="MarginContainer" type="MarginContainer" parent="PromotionMenu/Panel" unique_id=801012406]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PromotionMenu/Panel/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PromotionMenu/Panel/MarginContainer" unique_id=1638948945]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Label" type="Label" parent="PromotionMenu/Panel/MarginContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="PromotionMenu/Panel/MarginContainer/VBoxContainer" unique_id=1501899627]
 layout_mode = 2
 text = "Promote To:"
 
-[node name="PromotionList" type="ItemList" parent="PromotionMenu/Panel/MarginContainer/VBoxContainer"]
+[node name="PromotionList" type="ItemList" parent="PromotionMenu/Panel/MarginContainer/VBoxContainer" unique_id=963626824]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 150)
 layout_mode = 2
 size_flags_vertical = 3
 allow_reselect = true
 
-[node name="Checkmate" type="PanelContainer" parent="."]
+[node name="Checkmate" type="PanelContainer" parent="." unique_id=1545061031]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -413,25 +413,25 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="Checkmate"]
+[node name="MarginContainer" type="MarginContainer" parent="Checkmate" unique_id=2012682309]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Checkmate/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Checkmate/MarginContainer" unique_id=1729671878]
 layout_mode = 2
 theme_override_constants/separation = 5
 
-[node name="Label" type="Label" parent="Checkmate/MarginContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="Checkmate/MarginContainer/VBoxContainer" unique_id=701983742]
 layout_mode = 2
 theme_override_constants/outline_size = 15
 theme_override_font_sizes/font_size = 30
 text = "CHECKMATE"
 horizontal_alignment = 1
 
-[node name="WinnerLabel" type="Label" parent="Checkmate/MarginContainer/VBoxContainer"]
+[node name="WinnerLabel" type="Label" parent="Checkmate/MarginContainer/VBoxContainer" unique_id=10436982]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "wins"

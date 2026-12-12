@@ -75,6 +75,10 @@ Select={
 ]
 }
 
+[network]
+
+limits/debugger/max_chars_per_second=327680
+
 [physics]
 
 common/physics_interpolation=true

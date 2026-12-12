@@ -160,7 +160,7 @@ func _on_piece_type_changed(old_piece: PieceObject, new_piece: PieceObject):
 	piece_list.set(piece_list.find(old_piece),new_piece)
 
 	var tile:TileObject = old_piece.get_parent().owner # TEMPORARY: MIGHT NOT WORK WITH STACKED OCCUPANCY
-	old_piece.reparent(%Captured)
+	old_piece.reparent(%PiecePool)
 	old_piece.hide()
 	place_occupant_on_tile(new_piece, tile)
 
@@ -216,8 +216,7 @@ func remove_object_from_board(object: InteractableGameObject):
 	if not is_instance_valid(object): return
 	ObjectStateComponent.remove_object_from_state_dict(object)
 	object.visible = false
-	#object.get_parent().remove_child(object)
-	object.reparent(%Captured)
+	object.reparent(%PiecePool)
 	object.position += Vector3(0,-5,0)
 
 
@@ -236,4 +235,5 @@ func find_tile_occupied_by(piece:PieceObject) -> TileObject:
 	for tile:TileObject in tile_list:
 		if tile.occupant == piece:
 			return tile
+	print("Tile Not Found")
 	return null

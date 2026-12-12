@@ -37,10 +37,14 @@ static func _reverse_change(board: BoardObject, change_data:BoardChange):
 
 
 func _ready():
-	var change_handler:Callable = Callable(Promotion,"_make_change")
-	BoardChange.make_change_handlers.add_handler(RULE_NAME,change_handler)
 	BoardChange.MoveStruct.add_key(RULE_NAME, {})
 	BoardChange.MoveStruct.add_flag(FLAG_IS_PROMOTING_LABEL)
+
+	var change_handler:Callable = Callable(Promotion,"_make_change")
+	BoardChange.make_change_handlers.add_handler(RULE_NAME,change_handler)
+
+	var reverse_handler:Callable = Callable(Promotion,"_reverse_change")
+	BoardChange.reverse_change_handlers.add_handler(RULE_NAME, reverse_handler)
 
 
 func evaluate_rule(board: BoardObject, current_changes:BoardChange):

@@ -16,6 +16,7 @@ signal board_representation_changed()
 @export var board_base: MeshInstance3D
 @export var rules_component: RulesComponent
 
+
 @export_group("Audio","audio_")
 @export var audio_piece_capture:AudioStreamPlayer
 @export var audio_piece_move:AudioStreamPlayer
@@ -55,22 +56,16 @@ func _ready() -> void:
 	tile_grid.generate_tile_grid(8,8)
 	_resize_base(tile_grid.rank_count,tile_grid.file_count)
 	_on_player_to_move_changed(player_component.player_to_move)
+	valid_destinations = BoardSearch.search(self, 0)
 
 	var player_dict: Dictionary = player_component.player_dictionary
 	player_dict.white.promotion_rank = tile_grid.rank_count - 1
 	player_dict.black.promotion_rank = 0
 
-	push_error("TODO: ADD CHECK DETECTION")
-	push_error("TODO: ADD CASTLING")
-	push_error("TODO: ADD CHECKMATE")
-
-	#
 	#if NetworkManager.is_online:
 		#NetworkManager.opponent_disconnected.connect(_on_opponent_disconnected)
-	#
 	#if NetworkManager.is_online and multiplayer.is_server():
 		#multiplayer.peer_connected.connect(_on_peer_connected_resync)
-	#
 	#if NetworkManager.is_online and not multiplayer.is_server():
 		#_show_loading_screen()
 
@@ -87,6 +82,7 @@ func _on_object_clicked(object: InteractableGameObject) -> void:
 		current_changes = null
 		tile_grid.update_lists()
 		turn_changed.emit()
+		valid_destinations = BoardSearch.search(self, 0)
 
 
 func _resize_base(ranks: int,files:int) -> void:
@@ -114,7 +110,6 @@ func print_properties() -> void:
 func _on_player_to_move_changed(new_player:Player) -> void:
 	valid_selections.clear()
 	_find_all_valid_selections(new_player)
-	valid_destinations = BoardSearch.search(self)
 
 
 func _find_all_valid_selections(new_player:Player) -> void:
@@ -150,13 +145,19 @@ func construct_move(starting_tile: TileObject, target_tile: TileObject) -> Board
 		move_info.add_info(BoardChange.CAPTURES_LABEL,[capture_dict])
 
 	# check win conditions
-
-	BoardChange.print_change(constructed_change)
 	return constructed_change
 
 
 func make_move(board_change: BoardChange):
+	print_rich("".join([Debug.Printer.color_string("Resource:","MEDIUM_PURPLE"),Debug.Printer.color_string(str(board_change).substr(13,20),"DEEP_SKY_BLUE")]))
+	printraw("\n\n")
+	BoardChange.print_change("BoardChange",board_change)
 	BoardChange.apply_change(board_change, self)
+	#valid_destinations = BoardSearch.search(self)
+
+func unmake_move(board_change: BoardChange):
+	#BoardChange.print_change("BoardChanges",board_change)
+	BoardChange.reverse_change(board_change, self)
 
 # ===============================================================================
 # ============================== [END OF REFACTOR] ==============================

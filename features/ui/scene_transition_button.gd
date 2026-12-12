@@ -12,16 +12,4 @@ enum ExitType {
 }
 
 ## Leave empty to exit current scene.
-@export var transition_to_scene: PackedScene:
-	set(scene):
-		transition_to_scene = scene
-		notify_property_list_changed()
-
-
-@export var exit_type: ExitType
-
-
-func _validate_property(property: Dictionary) -> void:
-	if property.name in ["exit_type"]:
-		if is_instance_valid(transition_to_scene):
-			property.usage = PROPERTY_USAGE_NO_EDITOR
+@export var transition_to_scene: PackedScene

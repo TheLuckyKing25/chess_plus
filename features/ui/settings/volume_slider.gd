@@ -10,9 +10,6 @@ enum BusIndex{MASTER=0, MUSIC=1, UI=2, GAME=3}
 @export var audio_bus: BusIndex = BusIndex.MASTER
 
 
-@export var config_setting_name: StringName
-
-
 func _ready():
 	value_changed.connect(_on_value_changed)
 

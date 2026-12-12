@@ -38,7 +38,7 @@ rank_count = 8
 file_count = 8
 metadata/_custom_type_script = "uid://bfkuh7yylblkf"
 
-[node name="Captured" type="Node" parent="." unique_id=778847314]
+[node name="PiecePool" type="Node" parent="." unique_id=778847314]
 unique_name_in_owner = true
 
 [node name="Piece_capture" type="AudioStreamPlayer" parent="." unique_id=1989268249]
@@ -52,6 +52,22 @@ stream = ExtResource("2_kqf1l")
 volume_db = -60.0
 pitch_scale = 0.75
 bus = &"Game"
+
+[node name="RulesComponent" type="Node" parent="." unique_id=129077014 node_paths=PackedStringArray("active_rules")]
+script = ExtResource("10_q5j4u")
+active_rules = {
+&"HalfMoveCounter": NodePath("HalfMoveCounter"),
+&"TurnCounter": NodePath("TurnCounter")
+}
+metadata/_custom_type_script = "uid://bwcs17a4lnqvk"
+
+[node name="TurnCounter" type="Node" parent="RulesComponent" unique_id=2133481391]
+script = ExtResource("12_2am5q")
+metadata/_custom_type_script = "uid://b1v3s3dm0fc1d"
+
+[node name="HalfMoveCounter" type="Node" parent="RulesComponent" unique_id=597423483]
+script = ExtResource("11_pnb36")
+metadata/_custom_type_script = "uid://jj5qpdmh61rs"
 
 [node name="TurnStateMachine" type="Node" parent="." unique_id=1430548588 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("4_n230i")
@@ -79,22 +95,6 @@ next_state = NodePath("../WhiteToBlack")
 script = ExtResource("6_pnb36")
 previous_state = NodePath("../WhiteTurn")
 next_state = NodePath("../BlackTurn")
-
-[node name="RulesComponent" type="Node" parent="." unique_id=129077014 node_paths=PackedStringArray("active_rules")]
-script = ExtResource("10_q5j4u")
-active_rules = {
-&"HalfMoveCounter": NodePath("HalfMoveCounter"),
-&"TurnCounter": NodePath("TurnCounter")
-}
-metadata/_custom_type_script = "uid://bwcs17a4lnqvk"
-
-[node name="TurnCounter" type="Node" parent="RulesComponent" unique_id=2133481391]
-script = ExtResource("12_2am5q")
-metadata/_custom_type_script = "uid://b1v3s3dm0fc1d"
-
-[node name="HalfMoveCounter" type="Node" parent="RulesComponent" unique_id=597423483]
-script = ExtResource("11_pnb36")
-metadata/_custom_type_script = "uid://jj5qpdmh61rs"
 
 [node name="PlayerComponent" type="Node" parent="." unique_id=778507162 node_paths=PackedStringArray("player_to_move")]
 script = ExtResource("8_lwi7b")

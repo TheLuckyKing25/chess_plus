@@ -53,17 +53,6 @@ static func _set_new_en_passant(change_data:BoardChange):
 	tile.add_to_group(GROUP_NAME)
 
 
-static func _reverse_change(board_data: BoardObject, change_data:BoardChange):
-	if not active_en_passant.is_empty():
-		_clear_active_en_passant(change_data)
-	if not change_data.move_info.info.get(RULE_NAME).is_empty():
-		_set_new_en_passant(change_data)
-
-
-
-
-
-
 func _ready():
 	var change_handler: Callable = Callable(EnPassant,"_make_change")
 	BoardChange.make_change_handlers.add_handler(RULE_NAME, change_handler)

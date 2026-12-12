@@ -20,7 +20,6 @@ const RULE_INFO_STRUCT:Dictionary = {
 	_NEW_MOVEMENT_LABEL: null
 }
 
-
 @export var movement_component: MovementComponent
 @export var alternate_movement: Movement
 
@@ -28,26 +27,52 @@ const RULE_INFO_STRUCT:Dictionary = {
 var _overwritten_movement: Movement
 
 
+var save_data: Dictionary:
+	get: return {&"Alternate_Movement": alternate_movement}
+
+
+static func _print_apply_log(struct: Dictionary):
+	var format_array: Array[String] = [
+		Debug.Printer.color_string("Applying Original Movement to","GREEN"),
+		Debug.Printer.color_string(struct.get(_AFFECTED_PIECE_LABEL).name,"SKY_BLUE"),
+		Debug.Printer.color_string("after moving","GREEN"),
+	]
+	print_rich(" ".join(format_array))
+
+
+static func _print_undo_log(struct: Dictionary):
+	var format_array: Array[String] = [
+		Debug.Printer.color_string("Reverting ","RED"),
+		Debug.Printer.color_string(struct.get(_AFFECTED_PIECE_LABEL).name,"SKY_BLUE"),
+		Debug.Printer.color_string(" to Alternate Movement","RED"),
+	]
+	print_rich(" ".join(format_array))
+
+
 static func _make_change(board_data: BoardObject, change_data:BoardChange):
 	if not change_data.move_info.info.flags.get(_FLAG_IS_MOVEMENT_CHANGING_LABEL):
 		return
 	var change_info: Dictionary = change_data.move_info.info.get(RULE_NAME)
+	_print_apply_log(change_info)
 	var base_movement: Movement = change_info.get(_NEW_MOVEMENT_LABEL)
 	var piece: PieceObject = change_info.get(_AFFECTED_PIECE_LABEL)
-	base_movement.set_facing_direction(piece.player_ownership.player.facing_direction)
+	#base_movement.set_facing_direction(piece.player_ownership.player.facing_direction)
 	piece.movement_component.base_movement = base_movement
 	piece.movement_component.reset_movement()
+	print_rich(Debug.Printer.color_string("Base Movement Application Completed\n", "GREEN"))
 
 
 static func _reverse_change(board_data: BoardObject, change_data:BoardChange):
 	if not change_data.move_info.info.flags.get(_FLAG_IS_MOVEMENT_CHANGING_LABEL):
 		return
 	var change_info: Dictionary = change_data.move_info.info.get(RULE_NAME)
+	_print_undo_log(change_info)
 	var altered_movement: Movement = change_info.get(_NEW_MOVEMENT_LABEL)
 	var piece: PieceObject = change_info.get(_AFFECTED_PIECE_LABEL)
-	altered_movement.set_facing_direction(piece.player_ownership.player.facing_direction)
+	#altered_movement.set_facing_direction(piece.player_ownership.player.facing_direction)
 	piece.movement_component.base_movement = altered_movement
 	piece.movement_component.reset_movement()
+	print_rich(Debug.Printer.color_string("Alternate Movement Revert Completed\n", "RED"))
 
 
 func _ready():
